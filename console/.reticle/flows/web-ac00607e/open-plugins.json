@@ -1,0 +1,38 @@
+{
+  "createdAt": 1791075039782,
+  "intent": "a workspace member opens the plugins page and sees available connections",
+  "name": "open-plugins",
+  "projectId": "web-ac00607e",
+  "steps": [
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "role",
+        "name": "Plugins",
+        "role": "button"
+      },
+      "args": {},
+      "expect": {
+        "element": {
+          "testid": "plugins-page"
+        }
+      },
+      "tool": "reticle_act"
+    }
+  ],
+  "success": {
+    "console": {
+      "absent": true,
+      "level": "error"
+    },
+    "element": {
+      "testid": "plugins-page"
+    },
+    "net": {
+      "method": "GET",
+      "status": 200,
+      "urlContains": "/api/channels"
+    }
+  },
+  "version": 1
+}

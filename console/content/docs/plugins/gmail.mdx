@@ -1,0 +1,32 @@
+---
+title: "Connect Gmail"
+description: "Read, search, and work with email through a connected Google account."
+group: "Plugins and channels"
+order: 5
+aliases: ["email", "inbox", "google"]
+---
+
+## connect your account
+
+1. Open **Plugins** and select **Gmail**.
+2. Select **Connect** and choose your Google account.
+3. Review the permissions and approve access.
+4. Return to Plugins and confirm your connected account.
+
+Puffle configures the OAuth app for you. You do not need a Google Cloud project, client ID or client secret. Read and search email, and create or send drafts.
+
+During the limited pilot, Google may display an unverified-app warning. Continue only if you recognize Puffle and want to grant the listed permissions. Some company accounts require their Google Workspace administrator to allow the app.
+
+If you have a **previous connection**, it remains available separately. Connect through the current Gmail entry to use the updated connection.
+
+## verify access
+
+<CopyPrompt>Find emails from the last seven days about the website launch and summarize the open questions. Do not send or delete any email.</CopyPrompt>
+
+Confirm that the result comes from the expected account. Access is limited by the connected account, granted provider permissions, and Puffle’s [tool rules](/docs/plugins/permissions).
+
+## resolve a setup problem
+
+If Google sign-in is unavailable, contact the Puffle operator. A redirect mismatch or app configuration error needs an operator fix. If your company blocks access, contact your Google Workspace administrator. Reconnect if you revoked access or Google reports that authorization has expired.
+
+Use the account’s removal control in Plugins to disconnect saved access. Review Google’s account permissions separately to revoke provider access. See [Connection troubleshooting](/docs/plugins/troubleshooting) for additional help.

@@ -1,0 +1,33 @@
+---
+title: "Data and access"
+description: "Understand workspace boundaries, connected accounts, and the information used for your tasks."
+group: "Workspace and account"
+order: 4
+aliases: ["privacy", "security", "delete data", "retention", "revoke"]
+---
+
+## workspace context
+
+Puffle keeps company knowledge, shared configuration, and work associated with the workspace that owns it. Check the active workspace before sharing information or connecting a service.
+
+Personal and shared drives have their own access rules. The session computer is a working environment with a separate lifecycle from durable workspace knowledge.
+
+## connected service access
+
+Puffle uses the account you authorize and the permissions available to it. Provider permissions and Puffle’s tool rules both matter. A workspace connection is shared; a personal connection belongs to the signed-in member.
+
+Credentials are handled through the connection setup and trusted runtime. They are not intended to be pasted into chat or saved in memory.
+
+<Callout title="Credentials and task content are different">
+Keeping a credential out of the model does not mean the model never processes information from the connected service. A task can bring relevant service content into the conversation and model processing.
+</Callout>
+
+## control future access
+
+Use Plugins to change tool permissions or disconnect saved account access. Review the provider’s account settings to revoke its grant separately. Removing a connection does not automatically erase content already processed in a conversation or saved as workspace knowledge.
+
+## questions about your data
+
+For account or workspace deletion requests, retention questions, or a data concern, contact [support](/docs/support) from the email associated with your account. Describe the workspace and request without including credentials or sensitive source content.
+
+This guide explains product controls. It is not a substitute for the app’s [privacy policy](/privacy).

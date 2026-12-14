@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "flows": {
+    "console-home": {
+      "steps": [
+        {
+          "step": 0,
+          "expect": {
+            "element": {
+              "testid": "chat-composer"
+            }
+          }
+        }
+      ],
+      "sources": []
+    },
+    "open-agents": {
+      "steps": [
+        {
+          "step": 0,
+          "expect": {
+            "element": {
+              "testid": "agents-page"
+            }
+          }
+        }
+      ],
+      "sources": []
+    },
+    "open-plugins": {
+      "steps": [
+        {
+          "step": 0,
+          "expect": {
+            "element": {
+              "testid": "plugins-page"
+            }
+          }
+        }
+      ],
+      "sources": []
+    },
+    "open-skills": {
+      "steps": [
+        {
+          "step": 0,
+          "expect": {
+            "element": {
+              "testid": "skills-page"
+            }
+          }
+        }
+      ],
+      "sources": []
+    },
+    "open-drives": {
+      "steps": [
+        {
+          "step": 0,
+          "expect": {
+            "element": {
+              "testid": "drives-page"
+            }
+          }
+        }
+      ],
+      "sources": []
+    },
+    "send-chat-message": {
+      "steps": [
+        {
+          "step": 0,
+          "expect": {
+            "element": {
+              "testid": "chat-composer"
+            }
+          }
+        },
+        {
+          "step": 1
+        },
+        {
+          "step": 2
+        }
+      ],
+      "sources": []
+    },
+    "needs-attention-fixture": {
+      "steps": [
+        {
+          "step": 0
+        },
+        {
+          "step": 1
+        },
+        {
+          "step": 2
+        },
+        {
+          "step": 3
+        }
+      ],
+      "sources": []
+    }
+  }
+}

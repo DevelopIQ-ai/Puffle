@@ -1,0 +1,27 @@
+---
+title: "Agents"
+description: "Hand off recurring work with a saved action and a trigger."
+group: "Agents"
+order: 0
+aliases: ["recurring", "scheduled task", "workflow", "cron"]
+---
+
+## what an agent contains
+
+An agent combines standing instructions with one event that starts it. Describe the outcome in chat and Puffle can save an immediately enabled agent after it identifies the required connections and destination.
+
+## choose when it runs
+
+An agent can run on a schedule, a supported Puffle event, or a webhook request. A schedule uses its configured timezone. Every occurrence starts a fresh run.
+
+## connections and results
+
+Unattended work needs suitable workspace connections. It cannot borrow personal OAuth grants from a member.
+
+Results appear in run history. To send a result elsewhere, include the destination when saving the agent.
+
+Destinations are Slack, email, and **Webhook**. Configure a webhook destination in the agent's authenticated Settings form with its https URL. Puffle posts each result there. Chat authoring saves the agent with results in history so you can finish this setup in Settings; webhook URLs and signing secrets stay out of chat and model tool arguments. A Slack, Discord or Microsoft Teams incoming webhook gets the message in the shape it reads, and any other URL gets JSON with the agent and the result. The URL is sealed when you save, because a chat service's webhook URL is itself a credential, and only its host is shown afterwards. Add a `whsec_` signing secret to receive Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`). A JSON receiver can drop a repeat by its `webhook-id`, so Puffle retries after an error. A chat service's webhook does not drop repeats, so a result that may have arrived is not sent again. Puffle posts only to public addresses and does not follow redirects.
+
+See [Triggers and schedules](/docs/agents/triggers) and [Webhook agents](/docs/agents/webhooks) for setup details.
+
+Start with [Your first agent](/docs/agents/first-agent). Use [Run history](/docs/agents/run-history) when you need to inspect what happened.

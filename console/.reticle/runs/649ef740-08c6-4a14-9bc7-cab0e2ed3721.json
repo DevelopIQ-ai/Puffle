@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "runId": "649ef740-08c6-4a14-9bc7-cab0e2ed3721",
+  "createdAt": 1791196072977,
+  "durationMs": 50,
+  "profile": "dev",
+  "project": {
+    "name": "web-ac00607e",
+    "framework": "other"
+  },
+  "agent": {
+    "id": "reticle-mcp",
+    "kind": "coding-agent"
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "changedFiles": [],
+  "flows": [
+    {
+      "name": "needs-attention-fixture",
+      "status": "pass",
+      "steps": 4,
+      "durationMs": 50,
+      "oracle": "/api/agents/blocked/runs"
+    }
+  ],
+  "checks": [],
+  "risks": [],
+  "evidence": {
+    "consoleErrors": [],
+    "networkAnomalies": [],
+    "stateAssertions": [],
+    "timeline": []
+  },
+  "verdict": {
+    "status": "pass",
+    "reasons": [],
+    "confidence": "high",
+    "blockingRisks": 0
+  }
+}

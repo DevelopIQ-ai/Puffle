@@ -1,0 +1,55 @@
+---
+title: "Search Slack history"
+description: "Find earlier Slack conversations in public channels and private channels you are in, and read the threads that answer your question."
+group: "Plugins and channels"
+order: 10
+aliases: ["slack search", "slack history", "old slack message", "slack thread"]
+---
+
+## what this connection does
+
+Connect a personal Slack tool account when you want to ask Puffle about older Slack messages from Puffle chat, in public channels and in private channels you belong to. This is separate from the Slack channel.
+
+In Slack, people can ask the existing Puffle bot directly. A workspace admin enables its public-history search permission once, then Puffle answers in the same Slack thread with source links. In Puffle chat, the personal tool account searches public channels and the private channels the person who connected it belongs to.
+
+## before you start
+
+Slack only offers this search to workspaces on a **Business+** or **Enterprise+** plan. On Free and Pro plans the connection still works, but Slack refuses the search itself, so Puffle can only read a Slack link you paste or the recent messages of a channel you name. Searching by meaning, such as a question in plain words, also needs a plan that includes Slack AI Search; without it Puffle searches by keywords.
+
+## connect your account
+
+Puffle connects to Slack through a Slack app your workspace creates. It stays inside your workspace, so it needs no Slack Marketplace listing. Someone creates it once, then each person connects their own account.
+
+1. Open **Plugins**, find **Slack** under Tools, and select **Connect**. Copy the Redirect URL from the form.
+2. At [api.slack.com/apps](https://api.slack.com/apps), select **Create New App**, then **From scratch**, and pick your workspace.
+3. In **OAuth & Permissions**, add the Redirect URL. Under **User Token Scopes**, add `search:read.public`, `search:read.private`, `channels:history`, `channels:read`, `groups:history` and `groups:read`.
+4. In **Basic Information**, copy the **Client ID** and **Client Secret** into the Puffle form and continue.
+5. Slack lists what Puffle asks for. Select **Allow**, then return to Plugins and select **Refresh** if the account does not appear.
+
+Some workspaces require an admin to approve an app before it may ask for permissions. In that case Slack shows **Request** instead of **Allow** the first time, the workspace admin approves once, and every later person sees **Allow**.
+
+The connection searches public channels and the private channels you are a member of. It does not read direct messages, group direct messages, or files, and it makes no Slack writes.
+
+A chat where Puffle searches your Slack becomes private to you. Other members, workspace admins included, cannot see it in the chat list, open it, or have Puffle recall it, and Puffle saves nothing from it to memory. Slack connects only as a personal account for the same reason. Slack history search inside Slack also requires the workspace bot to have `search:read.public`; an admin must approve that scope and reinstall the existing Puffle app.
+
+## ask for a conversation
+
+<CopyPrompt>Where did we leave the launch discussion last month? Search Slack and link the most relevant thread.</CopyPrompt>
+
+<CopyPrompt>What Slack threads were active today? List the channel, topic, latest activity, and a link for each one.</CopyPrompt>
+
+Puffle searches first and reads a full thread only when the message snippets do not answer the question. If several old conversations match, it shows the likely choices in the conversation where you asked.
+
+## understand the result
+
+An active thread has a root message or reply during the requested period. An older thread with a new reply today is included. Unthreaded messages are not included in a list of active threads.
+
+Puffle reads at most four search pages or 80 matching messages in one request. When Slack returns all pages within that limit, Puffle can say the result is complete. Otherwise it labels the result partial and says what limited coverage.
+
+Puffle's own conversation search is different from Slack history search. It can search Puffle chats and saved notes without access to your Slack workspace. Connect Slack when you need live Slack messages or threads.
+
+## fix a missing result
+
+If Puffle says your Slack tool account is missing, connect it from Plugins. If the account is connected but search is unavailable, select **Refresh** first. If Puffle says your Slack plan does not allow search, the workspace is on a plan below Business+; Puffle can still read a pasted link or a channel you name. If Puffle says Slack is limiting requests, wait a minute and ask again: Slack allows each person about ten searches a minute and fewer thread reads. Reauthorize the account if Slack says its authorization or scopes are no longer valid.
+
+Your Slack account can only return content allowed by Slack and the scopes on your workspace's Slack app. If private channels are missing, check that the app has `search:read.private`, `groups:history` and `groups:read`, then reconnect. [Connection troubleshooting](/docs/plugins/troubleshooting) covers general sign-in problems.

@@ -1,0 +1,7 @@
+*.sh text eol=lf
+
+# Generated and vendored code: collapsed in GitHub reviews, excluded from diff stats,
+# and shown as binary by git diff. Review the sources instead (packages/executor/src,
+# and upstream UsefulSoftwareCo/executor for vendor/).
+packages/executor/dist/** linguist-generated=true -diff
+vendor/executor/** linguist-vendored=true linguist-generated=true

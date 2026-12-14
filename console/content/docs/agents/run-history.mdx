@@ -1,0 +1,31 @@
+---
+title: "Run history and troubleshooting"
+description: "Check what ran, where the result went, and recorded failures."
+group: "Agents"
+order: 4
+aliases: ["failed run", "missing result"]
+---
+
+## find a run
+
+Open **Agents**, select the agent, and open its run history. Check the trigger time, status, and result for the run you are investigating.
+
+A saved agent and an individual run are different things. Updating a saved definition does not rewrite the result of a previous run.
+
+## no run appeared
+
+Check that the agent is saved and that the trigger matches your expectation. For schedules, confirm the timezone. For webhooks, confirm the sender used the current endpoint and the configured request mode.
+
+## a run failed
+
+Read the recorded error. Check workspace connection access, permissions, model availability, and any balance notice before changing the definition. A failed direct run is terminal.
+
+A run that stops for a permission card fails once the card goes unanswered: the card lives 15 minutes and the run fails a few minutes later as unanswered. The card then reads "This approval was closed, so the action did not run." and the next run starts clean and asks again.
+
+## the result did not arrive elsewhere
+
+Results stay in run history unless the reviewed action includes a delivery tool and destination. Check whether the agent was configured to send to the intended Slack channel or email recipient.
+
+Puffle never sends one result twice. If a Slack post was interrupted, Puffle reads the channel: a post Slack stored is recorded as delivered, and a post Slack provably never stored is sent again, at most three times. If neither can be confirmed, the run says the result may not have arrived; check the destination and run the agent again if it is missing. Email results arrive with the agent's name and the result's first line as the subject. When a result includes files and the Slack app is not allowed to send files, the text still posts, with a line naming the files left out; they stay in the run.
+
+For help, share the agent name, run time and timezone, visible error, and expected result with [support](/docs/support). Leave credentials and webhook URLs out of the report.

@@ -1,0 +1,33 @@
+{
+  "createdAt": 1791075090010,
+  "intent": "a workspace member opens the drives page and sees their drives",
+  "name": "open-drives",
+  "projectId": "web-ac00607e",
+  "steps": [
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "role",
+        "name": "Drives",
+        "role": "button"
+      },
+      "args": {},
+      "expect": {
+        "element": {
+          "testid": "drives-page"
+        }
+      },
+      "tool": "reticle_act"
+    }
+  ],
+  "success": {
+    "console": {
+      "absent": true,
+      "level": "error"
+    },
+    "element": {
+      "testid": "drives-page"
+    }
+  },
+  "version": 1
+}

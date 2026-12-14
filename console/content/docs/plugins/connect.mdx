@@ -1,0 +1,36 @@
+---
+title: "Connect a plugin"
+description: "Add an account, complete its setup, and verify that Puffle can use it."
+group: "Plugins and channels"
+order: 1
+aliases: ["oauth", "authorization", "API key", "sign in"]
+---
+
+## before you connect
+
+Select the intended Puffle workspace. Check that you have access to the provider account and any required administrator permissions. Decide whether the account should be personal or shared with the workspace.
+
+## connect from plugins
+
+1. Open **Plugins** and find the service.
+2. Open its details and select **Connect**.
+3. Choose **Personal account** or **Workspace account** where offered.
+4. Complete the setup the service requests.
+
+For provider sign-in, review the requested access and finish authorization in the provider window. For an API key, enter it in the secure connection form. If the service asks for an OAuth app, a workspace admin must supply the app credentials in that form before sign-in can begin.
+
+<Callout title="Use the connection form">
+Enter keys and app secrets only in the secure setup form. Do not paste them into chat, a wiki article, or an example prompt.
+</Callout>
+
+## check the result
+
+Return to Plugins. If the account has not appeared, select **Refresh**. Review the connected account’s identity and [Tool permissions](/docs/plugins/permissions).
+
+Start with a read-only request for a resource you know the account can access. For example, ask Puffle to list the Vercel projects available to the connected account. Confirm the result before asking it to change anything.
+
+## reconnect or disconnect
+
+Use the account’s available controls in Plugins to restore expired access or remove a connection. Workspace admins manage removal of shared accounts. Removing saved access in Puffle is distinct from revoking access in the provider’s settings.
+
+For failed sign-in, blocked pop-ups, or a missing account, see [Connection troubleshooting](/docs/plugins/troubleshooting).

@@ -1,0 +1,40 @@
+{
+  "intents": {
+    "inline:a-workspace-member-can-enter-the-workspace-and-r-f42df271": {
+      "binding": {
+        "kind": "anyOf",
+        "predicates": [
+          {
+            "contains": "/chat",
+            "kind": "route"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "by": "text",
+              "value": "Chat"
+            },
+            "state": "visible"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "by": "role",
+              "value": "textbox"
+            },
+            "state": "visible"
+          }
+        ]
+      },
+      "declaredAt": 1791074696779,
+      "id": "inline:a-workspace-member-can-enter-the-workspace-and-r-f42df271",
+      "state": "bound",
+      "statement": "A workspace member can enter the workspace and reach the chat experience.",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791074696790
+    }
+  },
+  "subject": "unsorted",
+  "version": 1
+}

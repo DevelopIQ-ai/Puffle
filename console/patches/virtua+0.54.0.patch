@@ -1,0 +1,114 @@
+diff --git a/node_modules/virtua/lib/index.cjs b/node_modules/virtua/lib/index.cjs
+--- a/node_modules/virtua/lib/index.cjs
++++ b/node_modules/virtua/lib/index.cjs
+@@ -305,8 +305,16 @@
+ }, W = e => {
+-    let t, o, n = null;
++    let t, o, frame, delivering = null;
++    const pending = new Map();
+     return {
+         V(r) {
+-            t || (o = w(p(r)), t = new o.ResizeObserver(t => {
+-                n = t, e(t), n = null;
+-            })), n && !n.some(e => e.target.contains(r)) ? o.requestAnimationFrame(() => {
++            t || (o = w(p(r)), t = new o.ResizeObserver(entries => {
++                // Apply size writes outside native observer delivery.
++                for (const entry of entries) pending.set(entry.target, entry);
++                if (frame === undefined) frame = o.requestAnimationFrame(() => {
++                    frame = undefined;
++                    const entries = Array.from(pending.values());
++                    pending.clear();
++                    if (entries.length) { delivering = entries; e(entries); delivering = null; }
++                });
++            })), delivering && !delivering.some(entry => entry.target.contains(r)) ? o.requestAnimationFrame(() => {
+                 r.isConnected && t.observe(r);
+@@ -315,2 +323,3 @@
+         X(e) {
++            pending.delete(e);
+             t.unobserve(e);
+@@ -319,2 +328,5 @@
+             t && t.disconnect();
++            if (frame !== undefined) o.cancelAnimationFrame(frame);
++            frame = undefined;
++            pending.clear();
+         }
+@@ -336,2 +348,4 @@
+     }, k = t => {
++        // Reader input cancels the pending measurement-driven scroll target.
++        if (!t.ctrlKey && (r ? t.deltaX : t.deltaY)) c && c();
+         if (g || !e.M() || t.ctrlKey) return;
+@@ -339,3 +353,8 @@
+         150 > o && 50 < o && (r ? t.deltaX : t.deltaY) && (g = !0);
++    }, cancelOnKey = event => {
++        const target = event.target;
++        if (target instanceof Element && target.closest("input, textarea, select, [contenteditable=true]")) return;
++        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) c && c();
+     }, T = () => {
++        c && c();
+         $ = !0, p = w = !1;
+@@ -344,3 +363,3 @@
+     };
+-    return o.addEventListener("scroll", R), o.addEventListener("wheel", k, {
++    return o.addEventListener("keydown", cancelOnKey), o.addEventListener("scroll", R), o.addEventListener("wheel", k, {
+         passive: !0
+@@ -359,2 +378,3 @@
+             o.removeEventListener("touchend", M), o.removeEventListener("touchcancel", M), d(a);
++            o.removeEventListener("keydown", cancelOnKey);
+         },
+diff --git a/node_modules/virtua/lib/index.js b/node_modules/virtua/lib/index.js
+--- a/node_modules/virtua/lib/index.js
++++ b/node_modules/virtua/lib/index.js
+@@ -305,8 +305,16 @@
+ }, J = e => {
+-    let t, o, n = null;
++    let t, o, frame, delivering = null;
++    const pending = new Map();
+     return {
+         V(r) {
+-            t || (o = x(y(r)), t = new o.ResizeObserver(t => {
+-                n = t, e(t), n = null;
+-            })), n && !n.some(e => e.target.contains(r)) ? o.requestAnimationFrame(() => {
++            t || (o = x(y(r)), t = new o.ResizeObserver(entries => {
++                // Apply size writes outside native observer delivery.
++                for (const entry of entries) pending.set(entry.target, entry);
++                if (frame === undefined) frame = o.requestAnimationFrame(() => {
++                    frame = undefined;
++                    const entries = Array.from(pending.values());
++                    pending.clear();
++                    if (entries.length) { delivering = entries; e(entries); delivering = null; }
++                });
++            })), delivering && !delivering.some(entry => entry.target.contains(r)) ? o.requestAnimationFrame(() => {
+                 r.isConnected && t.observe(r);
+@@ -315,2 +323,3 @@
+         X(e) {
++            pending.delete(e);
+             t.unobserve(e);
+@@ -319,2 +328,5 @@
+             t && t.disconnect();
++            if (frame !== undefined) o.cancelAnimationFrame(frame);
++            frame = undefined;
++            pending.clear();
+         }
+@@ -336,2 +348,4 @@
+     }, k = t => {
++        // Reader input cancels the pending measurement-driven scroll target.
++        if (!t.ctrlKey && (r ? t.deltaX : t.deltaY)) c && c();
+         if (u || !e.C() || t.ctrlKey) return;
+@@ -339,3 +353,8 @@
+         150 > o && 50 < o && (r ? t.deltaX : t.deltaY) && (u = !0);
++    }, cancelOnKey = event => {
++        const target = event.target;
++        if (target instanceof Element && target.closest("input, textarea, select, [contenteditable=true]")) return;
++        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) c && c();
+     }, T = () => {
++        c && c();
+         d = !0, h = g = !1;
+@@ -344,3 +363,3 @@
+     };
+-    return o.addEventListener("scroll", R), o.addEventListener("wheel", k, {
++    return o.addEventListener("keydown", cancelOnKey), o.addEventListener("scroll", R), o.addEventListener("wheel", k, {
+         passive: !0
+@@ -359,2 +378,3 @@
+             o.removeEventListener("touchend", C), o.removeEventListener("touchcancel", C), S(f);
++            o.removeEventListener("keydown", cancelOnKey);
+         },

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "needs-attention-fixture",
+  "projectId": "web-ac00607e",
+  "createdAt": 1791196022284,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Agents"
+      },
+      "args": {},
+      "action": "click"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Needs attention"
+      },
+      "args": {},
+      "action": "click"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Linear event digest"
+      },
+      "args": {},
+      "action": "click"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Open plugin"
+      },
+      "args": {},
+      "action": "click"
+    }
+  ],
+  "success": {
+    "net": {
+      "method": "GET",
+      "urlContains": "/api/agents/blocked/runs",
+      "status": 200
+    }
+  }
+}

@@ -1,0 +1,39 @@
+---
+title: "Puffle in Slack"
+description: "Talk to Puffle in Slack and keep the conversation close to your team\u2019s work."
+group: "Plugins and channels"
+order: 9
+aliases: ["slack bot", "install slack", "channel"]
+---
+
+## channel or connected tool?
+
+The Slack channel lets people message Puffle in Slack. It can also answer a question about an earlier public Slack conversation in the same thread. A personal Slack plugin connection is separate and lets you ask the same kind of question from Puffle chat.
+
+To enable Slack history search, a workspace admin adds Puffle's `search:read.public` permission and reinstalls the existing Puffle app. There is no second bot. Puffle searches public channels only and includes links to the source conversations. See [Search Slack history](/docs/plugins/slack) for using it from Puffle chat.
+
+## connect the channel
+
+Open **Plugins**, find Slack under **Channels**, and use the installation flow shown there. Complete Slack’s authorization with an account allowed to install apps for that Slack workspace.
+
+One Slack installation belongs to one Puffle workspace. Check both workspace names before authorizing. If installation is unavailable, contact your workspace admin or [support](/docs/support).
+
+## start a conversation
+
+In a channel, @mention Puffle to start a conversation. Once it has replied in the thread, you can continue without tagging it when your message clearly follows up on its answer or task.
+
+If you tag another person or bot without tagging Puffle, Puffle stays quiet. For untagged messages, it checks the recent conversation and stays quiet when the message seems meant for someone else or the recipient is unclear. This check can make mistakes; @mention Puffle whenever you want to make sure it answers, including when returning to an older thread.
+
+Untagged follow-ups require a fresh, complete thread-history read from Slack. If Slack rate-limits that read, history is unavailable, or the thread is too long to fit in one response, Puffle stays quiet. Tag Puffle to continue in those cases.
+
+In a direct message with Puffle, no @mention is needed.
+
+Start with a simple question about its available capabilities before asking it to perform work in another tool.
+
+People in the connected Slack workspace can message Puffle even if their email is not attached to a Puffle account. Treat the channel as a workspace entry point when deciding what shared context belongs there.
+
+## automate a delivery
+
+When an agent should send a Slack update, include the intended destination in its draft and review it before activation. A result in agent run history is not automatically sent to Slack.
+
+See [Your first agent](/docs/agents/first-agent).

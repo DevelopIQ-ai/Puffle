@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "runId": "67572ec3-cc2f-4375-a6ee-f1c2fa1fef6a",
+  "createdAt": 1791075329751,
+  "durationMs": 4250,
+  "profile": "dev",
+  "project": {
+    "name": "web-ac00607e",
+    "framework": "other"
+  },
+  "agent": {
+    "id": "reticle-mcp",
+    "kind": "coding-agent"
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "changedFiles": [],
+  "flows": [
+    {
+      "name": "console-home",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 615,
+      "oracle": "console:clean"
+    },
+    {
+      "name": "open-agents",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 990,
+      "oracle": "/api/agents"
+    },
+    {
+      "name": "open-drives",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 1104,
+      "oracle": "console:clean"
+    },
+    {
+      "name": "open-plugins",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 803,
+      "oracle": "/api/channels"
+    },
+    {
+      "name": "open-skills",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 570,
+      "oracle": "/api/skills"
+    },
+    {
+      "name": "send-chat-message",
+      "status": "pass",
+      "steps": 4,
+      "durationMs": 168,
+      "oracle": "/api/chats/drafts"
+    }
+  ],
+  "checks": [],
+  "risks": [],
+  "evidence": {
+    "consoleErrors": [],
+    "networkAnomalies": [],
+    "stateAssertions": [],
+    "timeline": []
+  },
+  "verdict": {
+    "status": "pass",
+    "reasons": [],
+    "confidence": "high",
+    "blockingRisks": 0
+  }
+}

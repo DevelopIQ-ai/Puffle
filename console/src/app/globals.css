@@ -1,0 +1,1016 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "katex/dist/katex.min.css";
+@import "streamdown/styles.css";
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sd-animate],
+  [data-sd-animate-marker]::marker {
+    animation: none !important;
+  }
+}
+
+/* Streamdown ships the classes it renders markdown with inside its own
+   compiled js, which tailwind skips because node_modules is ignored: without
+   these an answer's headings, lists, tables and code blocks arrive as
+   unstyled text. Each installed plugin carries its own classes too. */
+@source "../../node_modules/streamdown/dist/*.js";
+@source "../../node_modules/@streamdown/cjk/dist/*.js";
+@source "../../node_modules/@streamdown/code/dist/*.js";
+@source "../../node_modules/@streamdown/math/dist/*.js";
+@source "../../node_modules/@streamdown/mermaid/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+@theme inline {
+  --font-instrument-serif-local: "Instrument Serif", serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-poppins: "Poppins", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  /* console.css owns --accent for its own accents, so hover surfaces read a separate pair. */
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-accent: var(--ui-accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-alt: var(--bg-surface-alt);
+  /* The tray grey (a step darker than muted in light, a step lighter than a
+     card in dark), so components reach it through a class, not a hex. */
+  --color-tray: var(--puffle-tray);
+  /* The chip grey (light #f3f3f3, dark #383838): menu highlights and selected
+     items. Not `accent`, which the console redefines as its blue. Named
+     `chip-fill`, not `chip`: a colour named after a type step takes that
+     step's `text-*` utility, so `text-chip` set this grey instead of 12px. */
+  --color-chip-fill: var(--puffle-chip);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-primary: var(--text-on-primary);
+  --color-text-link: var(--text-link);
+  --color-primary-900: var(--primary-900);
+  --color-primary-700: var(--primary-700);
+  --color-primary-500: var(--primary-500);
+  --color-primary-300: var(--primary-300);
+  --color-primary-100: var(--primary-100);
+  --color-primary-50: var(--primary-50);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Puffle text colours as utilities: text-puffle, text-puffle-muted. */
+  --color-puffle: var(--puffle-text);
+  --color-puffle-muted: var(--puffle-text-muted);
+  /* Filled buttons: bg-puffle-fill with text-puffle-on-fill. */
+  --color-puffle-fill: var(--puffle-fill);
+  --color-puffle-on-fill: var(--puffle-on-fill);
+  /* A list column and its rows: bg-puffle-column, bg-puffle-row-active. */
+  --color-puffle-column: var(--puffle-column);
+  --color-puffle-column-border: var(--puffle-column-border);
+  --color-puffle-row-hover: var(--puffle-row-hover);
+  --color-puffle-row-active: var(--puffle-row-active);
+  --color-puffle-attention: var(--puffle-attention);
+  /* First-run tips: bg-tip, text-tip-text, bg-tip-action and the tiles drawn in their motion graphics. */
+  --color-tip: var(--puffle-tip);
+  --color-tip-text: var(--puffle-tip-text);
+  --color-tip-border: var(--puffle-tip-border);
+  --color-tip-action: var(--puffle-tip-action);
+  --color-tip-action-text: var(--puffle-tip-action-text);
+  --color-tip-tile: var(--puffle-tip-tile);
+  --color-tip-tile-border: var(--puffle-tip-tile-border);
+  --color-tip-bar: var(--puffle-tip-bar);
+  --color-tip-bar-fill: var(--puffle-tip-bar-fill);
+}
+
+/*
+ * The console's one type scale, taken from the Setup page, and the only text
+ * styles the app uses. Each step carries its own size, line height, tracking
+ * and weight, so `text-item-title` is the whole style and nothing spells the
+ * numbers out again: components use the `text-*` utilities, and console.css
+ * uses the same values through `var(--text-*)`. There are two weights, regular
+ * and medium, and no others. Colour stays separate: pair a step with
+ * `text-puffle` or `text-puffle-muted`.
+ *
+ *   display        32px  medium  onboarding and pricing heroes, large amounts
+ *   page-title     19px  medium  the name of the page ("Integrations")
+ *   section-title  16px  medium  a group inside a page ("Connected", "Accounts")
+ *   page-subtitle  14px  regular the line under the page name
+ *   item-title     14px  medium  one card, row or account ("GitHub")
+ *   body           13px  regular descriptions, table cells, menus and fields
+ *   action         13px  medium  buttons, tabs and emphasised labels
+ *   caption        12px  regular column headings and small supporting text
+ *   chip           12px  medium  badges and small pills
+ *
+ * Chat messages are read as paragraphs rather than scanned as labels, so they
+ * get reading steps with a taller line and the tracking Inter is drawn for at
+ * that size. The tight tracking above suits one-line labels and crowds a
+ * paragraph. A message uses three styles and no others: every heading level
+ * is `chat-heading`, emphasis (bold, links, minor headings, table headers) is
+ * `chat` plus `font-medium`, and everything else is `chat`.
+ *
+ *   chat-heading   16px  medium  any heading in a message
+ *   chat           14px  regular message text, lists, quotes and tables
+ *
+ * `static` keeps every step's variable in the page even when no utility names
+ * it, because console.css reads them directly.
+ */
+@theme static {
+  /* Chat column widths and gutters (chat-column.ts). */
+  --container-chat: 880px;
+  --container-composer: 888px;
+  --chat-gutter: 56px;
+  --chat-gutter-compact: 16px;
+  --chat-scroll-gutter: 4px;
+
+  --text-display: 32px;
+  --text-display--line-height: 38px;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 500;
+
+  --text-page-title: 19px;
+  --text-page-title--line-height: 26px;
+  --text-page-title--letter-spacing: -0.05em;
+  --text-page-title--font-weight: 500;
+
+  --text-page-subtitle: 14px;
+  --text-page-subtitle--line-height: 20px;
+  --text-page-subtitle--letter-spacing: -0.03em;
+  --text-page-subtitle--font-weight: 400;
+
+  --text-section-title: 16px;
+  --text-section-title--line-height: 22px;
+  --text-section-title--letter-spacing: -0.03em;
+  --text-section-title--font-weight: 500;
+
+  --text-item-title: 14px;
+  --text-item-title--line-height: 20px;
+  --text-item-title--letter-spacing: -0.03em;
+  --text-item-title--font-weight: 500;
+
+  --text-body: 13px;
+  --text-body--line-height: 18px;
+  --text-body--letter-spacing: -0.01em;
+  --text-body--font-weight: 400;
+
+  --text-action: 13px;
+  --text-action--line-height: 16px;
+  --text-action--letter-spacing: -0.02em;
+  --text-action--font-weight: 500;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: -0.01em;
+  --text-caption--font-weight: 400;
+
+  --text-chip: 12px;
+  --text-chip--line-height: 16px;
+  --text-chip--letter-spacing: -0.02em;
+  --text-chip--font-weight: 500;
+
+  --text-chat-heading: 16px;
+  --text-chat-heading--line-height: 24px;
+  --text-chat-heading--letter-spacing: -0.011em;
+  --text-chat-heading--font-weight: 500;
+
+  --text-chat: 14px;
+  --text-chat--line-height: 22px;
+  --text-chat--letter-spacing: -0.006em;
+  --text-chat--font-weight: 400;
+}
+
+
+/* Light mode carries a small blue chroma so the shadcn/AI Elements surfaces
+   match the console's own cool palette instead of reading as flat grey. */
+:root {
+  /* Puffle design palette, taken from the Figma file. Every surface, text and
+     border token below points here, so the console and the shadcn components
+     read from one set of colours. */
+  --puffle-page: #fcfcfc;
+  --puffle-surface: #ffffff;
+  /* A panel is the other kind of card: a list or a checklist inside a tray,
+     rather than a tile in a grid. Light draws both the same. */
+  --puffle-panel: #ffffff;
+  --puffle-panel-border: #eaeaea;
+  --puffle-tray: #e9e9e9;
+  --puffle-chip: #f3f3f3;
+  --puffle-control: #d9d9d9;
+  --puffle-text: #3f3f3f;
+  --puffle-text-muted: #7a7979;
+  /* Secondary text and hairline borders; dark mode sets its own. */
+  --puffle-text-soft: #3f3f3f;
+  --puffle-border-subtle: #eaeaea;
+  /* The one filled-button colour: every primary button in the console uses it. */
+  --puffle-fill: #3f3f3f;
+  --puffle-on-fill: #ffffff;
+  --puffle-border: #eaeaea;
+  --puffle-border-strong: #cdcdcd;
+  /* A plugin tile, the card that sits in a grid. Light draws it like any card. */
+  --puffle-tile: #ffffff;
+  /* A card's own small action (Add, Connect): a quiet outline, filled on hover. */
+  --puffle-card-action: transparent;
+  --puffle-card-action-hover: var(--puffle-chip);
+  /* A button on a tinted message: lighter than the message, so it stands out. */
+  --puffle-raised: #ffffff;
+  --puffle-raised-hover: var(--puffle-chip);
+  /* Card edges are a dark-theme device: on a white card the top highlight would
+     read as a smudge, so light draws none of them and keeps its hairlines. */
+  --puffle-tile-shadow: none;
+  --puffle-tile-shadow-hover: none;
+  --puffle-tray-shadow: none;
+  --puffle-panel-shadow: none;
+  /* The one drop shadow for anything that floats: a faint edge under it, nothing at the sides or top. */
+  --puffle-shadow: 0 2px 3px -2px rgb(0 0 0 / 6%);
+  --puffle-success: #0e943c;
+  --puffle-success-hover: #0b7d33;
+  --puffle-success-text: #248719;
+  /* First-run tips: a dark note on the light console, with a light button. */
+  --puffle-tip: #3f3f3f;
+  --puffle-tip-text: #ffffff;
+  --puffle-tip-border: #3f3f3f;
+  --puffle-tip-action: #ffffff;
+  --puffle-tip-action-text: #3f3f3f;
+  --puffle-tip-tile: #ffffff;
+  --puffle-tip-tile-border: #eaeaea;
+  --puffle-tip-bar: #ffffff;
+  --puffle-tip-bar-fill: #262626;
+  /* A list column beside the main nav, such as Agents, and its rows. */
+  --puffle-column: #fafafa;
+  --puffle-column-border: var(--puffle-border);
+  --puffle-row-hover: #f4f5f8;
+  --puffle-row-active: #eef0f4;
+  --puffle-attention: #c62828;
+  --puffle-radius-lg: 10px;
+  --puffle-radius-md: 7px;
+  --puffle-radius-sm: 5px;
+}
+
+/* Dark mode: a black page, with the sidebar and agents list a lighter
+   charcoal beside it. Each surface laid on the page (composer, trays, chips,
+   controls) sits a small step above black and below the sidebar, so cards
+   lift off the page without turning into grey slabs. Everything dark reads these. */
+.dark {
+  --puffle-page: #000000;
+  --puffle-surface: #121212;
+  /* Every surface is a small step up the same scale: page #000000,
+     surface #121212, tile #141414, tray #171717, chip #202020, control #2a2a2a.
+     Cards are told apart by a hairline edge rather than a lighter fill. */
+  --puffle-tile: #141414;
+  /* Your own chat messages keep the grey they had on the old dark-grey page. */
+  --puffle-outgoing: #2a2a2a;
+  /* A card's own small action is a quiet outline: no fill until hovered. */
+  --puffle-card-action: transparent;
+  --puffle-card-action-hover: var(--puffle-tray);
+  --puffle-raised: var(--puffle-chip);
+  --puffle-raised-hover: var(--puffle-control);
+  /* A panel is the page colour again; its edge and the tray around it draw its shape. */
+  --puffle-panel: var(--puffle-page);
+  --puffle-panel-border: #262626;
+  --puffle-tray: #171717;
+  --puffle-chip: #202020;
+  --puffle-control: #2a2a2a;
+  --puffle-text: #d9d9d9;
+  --puffle-text-soft: #b7b7b7;
+  --puffle-text-muted: #989696;
+  --puffle-fill: #dddddd;
+  --puffle-on-fill: #242323;
+  --puffle-border: #2a2a2a;
+  --puffle-border-subtle: #1f1f1f;
+  --puffle-border-strong: #363636;
+  /* Toolbar fields (search, the chosen tab, filter dropdowns): a flat fill a
+     step off the page, edged by the same hairline as cards. */
+  --puffle-field: #141414;
+  /* A list column beside the main nav, such as Agents: the sidebar's charcoal. */
+  --puffle-column: #1c1c1c;
+  --puffle-column-border: #2b2b2b;
+  /* A modal: the column's deep step, so the fields and buttons in it lift. */
+  --puffle-modal: #1c1c1c;
+  /* A menu: a step above the sidebar, so it never blends into the charcoal it opens from. */
+  --puffle-menu: #242424;
+  --puffle-row-hover: #262626;
+  --puffle-row-active: #2e2e2e;
+  --puffle-attention: #f0686c;
+  /* Cards are flat: a fill and a hairline edge, no highlight. A panel drops its
+     CSS border in dark and draws the same hairline as an outer ring. */
+  --puffle-tile-shadow: none;
+  --puffle-tile-shadow-hover: inset 0 0 0 1px var(--puffle-border-strong);
+  --puffle-tray-shadow: none;
+  --puffle-panel-shadow: 0 0 0 1px var(--puffle-panel-border);
+  /* Dark floating surfaces rest on their edge alone, like the composer. */
+  --puffle-shadow: none;
+  /* The claim button, the same green the light theme already uses. */
+  --puffle-success: #0e943c;
+  --puffle-success-hover: #0b7d33;
+  --puffle-success-text: #4ade80;
+  /* On the dark console a tip stays dark, a step above the page with a hairline
+     edge, rather than turning into a bright light bubble. */
+  --puffle-tip: #333333;
+  --puffle-tip-text: #ededed;
+  --puffle-tip-border: #474747;
+  --puffle-tip-action: #ededed;
+  --puffle-tip-action-text: #141414;
+  --puffle-tip-tile: #3d3d3d;
+  --puffle-tip-tile-border: #4a4a4a;
+  --puffle-tip-bar: #4d4d4d;
+  --puffle-tip-bar-fill: #ededed;
+}
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --background: var(--puffle-page);
+  --foreground: var(--puffle-text);
+  --card: var(--puffle-surface);
+  --card-foreground: var(--puffle-text);
+  --popover: var(--puffle-surface);
+  --popover-foreground: var(--puffle-text);
+  --primary: oklch(0.21 0.008 265);
+  --primary-foreground: oklch(0.985 0.002 265);
+  --secondary: oklch(0.968 0.004 265);
+  --secondary-foreground: oklch(0.21 0.008 265);
+  --muted: oklch(0.968 0.004 265);
+  --muted-foreground: var(--puffle-text-muted);
+  --accent: oklch(0.968 0.004 265);
+  --accent-foreground: oklch(0.21 0.008 265);
+  --ui-accent: oklch(0.968 0.004 265);
+  --ui-accent-foreground: oklch(0.21 0.008 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--puffle-border);
+  --input: var(--puffle-border-strong);
+  --ring: oklch(0.72 0.012 265);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  /* Chart series colours. */
+  --series-1: #337bf0;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --radius: 0.625rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.16 0.008 265);
+  --sidebar-primary: oklch(0.21 0.008 265);
+  --sidebar-primary-foreground: oklch(0.985 0.002 265);
+  --sidebar-accent: oklch(0.958 0.005 265);
+  --sidebar-accent-foreground: oklch(0.21 0.008 265);
+  --sidebar-border: oklch(0.918 0.006 265);
+  --sidebar-ring: oklch(0.72 0.012 265);
+
+  /* Primary Blue Scale */
+  --primary-900: #171717;
+  --primary-700: #404040;
+  --primary-500: #737373;
+  --primary-300: #a3a3a3;
+  --primary-100: #e5e5e5;
+  --primary-50: #f5f5f5;
+
+  /* Background & Surface */
+  --bg-base: #F8F4F1;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #FAFAF7;
+  --border-subtle: #ECE8DF;
+  --border-default: #E0DCD1;
+
+  /* Text Hierarchy */
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A483F;
+  --text-tertiary: #8A877E;
+  --text-muted: #B3B0A6;
+  --text-on-primary: #FFFFFF;
+  --text-link: #262626;
+
+  /* Buttons - Primary */
+  --btn-primary-bg: #262626;
+  --btn-primary-bg-hover: #404040;
+  --btn-primary-bg-active: #0f0f0f;
+  --btn-primary-text: #FFFFFF;
+
+  /* Buttons - Secondary */
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-bg-hover: #FAFAF7;
+  --btn-secondary-text: #1A1A1A;
+  --btn-secondary-border: #E0DCD1;
+  --btn-secondary-border-hover: #D4D0C4;
+
+  /* Buttons - Disabled */
+  --btn-disabled-bg: #F2F5FE;
+  --btn-disabled-text: #B3B0A6;
+  --btn-disabled-border: #ECE8DF;
+
+  /* Semantic */
+  --color-success: #2EA043;
+  --color-error: #D63B3B;
+  --color-warning: #E0A63B;
+}
+
+.dark {
+  /* Landing page & console dark theme palette, on the Puffle dark palette */
+  --bg-base: var(--puffle-page);
+  --bg-surface: var(--puffle-tray);
+  --bg-surface-alt: var(--puffle-surface);
+  --border-subtle: var(--puffle-border-subtle);
+  --border-default: var(--puffle-border);
+  --text-primary: var(--puffle-text);
+  --text-secondary: var(--puffle-text-soft);
+  --text-tertiary: var(--puffle-text-muted);
+  --text-muted: #7a7878;
+  --text-on-primary: #FFFFFF;
+  --text-link: #ededed;
+  --hover: rgba(255, 255, 255, 0.06);
+
+  --btn-secondary-bg: var(--puffle-surface);
+  --btn-secondary-bg-hover: var(--puffle-chip);
+  --btn-secondary-text: var(--puffle-text);
+  --btn-secondary-border: var(--puffle-border);
+  --btn-secondary-border-hover: var(--puffle-border-strong);
+
+  --background: var(--puffle-page);
+  --foreground: var(--puffle-text);
+  --card: var(--puffle-surface);
+  --card-foreground: var(--puffle-text);
+  /* Menus float over both the page and the sidebar, so they take the sidebar's charcoal. */
+  --popover: var(--puffle-modal);
+  --popover-foreground: var(--puffle-text);
+  --primary: var(--puffle-fill);
+  --primary-foreground: var(--puffle-on-fill);
+  --secondary: var(--puffle-surface);
+  --secondary-foreground: var(--puffle-text);
+  --muted: var(--puffle-tray);
+  --muted-foreground: var(--puffle-text-muted);
+  --accent: var(--puffle-chip);
+  --accent-foreground: var(--puffle-text);
+  --ui-accent: var(--puffle-chip);
+  --ui-accent-foreground: var(--puffle-text);
+  /* Chosen answers and drop targets: light enough to edge a dark row, dark enough for white text. */
+  --primary-700: #6b6b6b;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--puffle-border);
+  --input: var(--puffle-border-strong);
+  --ring: #6b6969;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  /* Chart series colours, dark. */
+  --series-1: #4c8dff;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --sidebar: var(--puffle-page);
+  --sidebar-foreground: var(--puffle-text);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: var(--puffle-tray);
+  --sidebar-accent-foreground: var(--puffle-text);
+  --sidebar-border: var(--puffle-border-subtle);
+  --sidebar-ring: #6b6969;
+
+  /* Disabled button state for dark mode */
+  --btn-disabled-bg: var(--puffle-tray);
+  --btn-disabled-text: #7a7878;
+  --btn-disabled-border: var(--puffle-border);
+
+  /* The neutral greys that dark: classes across the console use land on the
+     same warm Figma greys: 950 to 800 are surfaces, 700 and 600 borders, 500 up
+     text. They track the palette above, so a dark:bg-neutral-800 sits a step
+     under the card rather than beside it. */
+  --color-neutral-50: #f2f2f2;
+  --color-neutral-100: #dddddd;
+  --color-neutral-200: #d1d0d0;
+  --color-neutral-300: #b7b7b7;
+  --color-neutral-400: #989696;
+  --color-neutral-500: #7a7878;
+  --color-neutral-600: #5f5e5e;
+  --color-neutral-700: #474747;
+  --color-neutral-800: #202020;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #121212;
+}
+
+
+/* On a dark card the quiet text is a step lighter, as in the Figma dark theme. */
+.dark [data-slot="app-card"] {
+  --puffle-text-muted: var(--puffle-text-soft);
+}
+
+/* Global 4px scrollbar for all browsers and elements matching design */
+::-webkit-scrollbar,
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+div::-webkit-scrollbar,
+section::-webkit-scrollbar,
+main::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+div::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+div::-webkit-scrollbar-thumb {
+  border-radius: 9999px !important;
+  background-color: #D1D5DB !important;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+.dark *::-webkit-scrollbar-thumb,
+.dark html::-webkit-scrollbar-thumb,
+.dark body::-webkit-scrollbar-thumb,
+.dark div::-webkit-scrollbar-thumb {
+  background-color: #333333 !important;
+}
+
+::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #9CA3AF !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: #5f5e5e !important;
+}
+
+::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Hide scrollbar completely for sidebar nav lists and chat history recents */
+.nav-list,
+.recents-list {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.nav-list::-webkit-scrollbar,
+.recents-list::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Radix hides the scrollbar on a select's list, leaving only its scroll
+   arrows. Show the console's own thin bar there too, so a long list reads as
+   scrollable. `auto` (not `thin`) keeps Chromium on the webkit styling above. */
+[data-slot="select-content"] [data-radix-select-viewport] {
+  scrollbar-width: auto;
+}
+
+[data-slot="select-content"] [data-radix-select-viewport]::-webkit-scrollbar {
+  display: block;
+}
+
+/* A menu, popover or dialog closing hands focus back to its trigger by script,
+   and the browser then often draws a keyboard ring on a control that was
+   clicked. While a pointer is driving (useFocusModality), those rings are not
+   drawn; Tab or the arrow keys bring them back. Text fields keep theirs, since
+   that is how you see where typing goes. Unlayered, so it outranks utilities. */
+html[data-focus-modality="pointer"] :focus-visible:not(input, textarea, [contenteditable="true"]) {
+  outline: none;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+/* InfoAlertDialog close button hover */
+.dark .info-alert-close-btn:hover {
+  background-color: #2a2a2e;
+  color: #fff;
+}
+
+.info-alert-close-btn:hover {
+  background-color: #e5e5e7;
+  color: #111;
+}
+
+/* InfoAlertDialog Custom Styles */
+.info-alert-dialog-modal {
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-strong, #e6e8ec);
+  border-radius: 12px;
+  color: var(--text, #0f1219);
+}
+
+.dark .info-alert-dialog-modal,
+:is(.dark *) .info-alert-dialog-modal {
+  background-color: #0A0A0A !important;
+  border: 1px solid var(--border, #232323) !important;
+  color: #ffffff !important;
+}
+
+.info-alert-cancel-btn {
+  background-color: #f4f5f8;
+  color: #3d4451;
+  border: 1px solid #e6e8ec;
+  border-radius: 5px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  letter-spacing: var(--text-action--letter-spacing);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.info-alert-cancel-btn:hover {
+  background-color: #eef0f4;
+  color: #0f1219;
+}
+
+.dark .info-alert-cancel-btn,
+:is(.dark *) .info-alert-cancel-btn {
+  background-color: #242427 !important;
+  color: #e4e4e7 !important;
+  border: 1px solid transparent !important;
+}
+
+.dark .info-alert-cancel-btn:hover,
+:is(.dark *) .info-alert-cancel-btn:hover {
+  background-color: #323236 !important;
+  color: #ffffff !important;
+}
+
+.info-alert-delete-btn {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  border-radius: 5px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  letter-spacing: var(--text-action--letter-spacing);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.info-alert-delete-btn:hover {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.dark .info-alert-delete-btn,
+:is(.dark *) .info-alert-delete-btn {
+  background-color: #2f1214 !important;
+  border: 1px solid #c24d4d !important;
+  color: #ffffff !important;
+}
+
+.dark .info-alert-delete-btn:hover,
+:is(.dark *) .info-alert-delete-btn:hover {
+  background-color: #421619 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+.info-alert-primary-btn,
+.info-alert-dialog-modal .button.primary,
+.info-alert-dialog-modal button.primary {
+  background-color: #0f1219;
+  border: 1px solid #0f1219;
+  color: #ffffff;
+  border-radius: 6px;
+  height: 30px;
+  padding: 0 14px;
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  letter-spacing: var(--text-action--letter-spacing);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.info-alert-primary-btn:hover,
+.info-alert-dialog-modal .button.primary:hover:not(:disabled),
+.info-alert-dialog-modal button.primary:hover:not(:disabled) {
+  background-color: #27272a;
+  border-color: #27272a;
+  color: #ffffff;
+}
+
+.dark .info-alert-primary-btn,
+.dark .info-alert-dialog-modal .button.primary,
+.dark .info-alert-dialog-modal button.primary,
+:is(.dark *) .info-alert-primary-btn,
+:is(.dark *) .info-alert-dialog-modal .button.primary,
+:is(.dark *) .info-alert-dialog-modal button.primary {
+  background-color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  color: #000000 !important;
+}
+
+.dark .info-alert-primary-btn:hover,
+.dark .info-alert-dialog-modal .button.primary:hover:not(:disabled),
+.dark .info-alert-dialog-modal button.primary:hover:not(:disabled),
+:is(.dark *) .info-alert-primary-btn:hover,
+:is(.dark *) .info-alert-dialog-modal .button.primary:hover:not(:disabled),
+:is(.dark *) .info-alert-dialog-modal button.primary:hover:not(:disabled) {
+  background-color: #e5e5e5 !important;
+  border-color: #e5e5e5 !important;
+  color: #000000 !important;
+}
+
+.info-alert-dialog-modal .button:not(.primary) {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 8px;
+  height: 30px;
+  padding: 0 12px;
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  letter-spacing: var(--text-action--letter-spacing);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.info-alert-dialog-modal .button.small {
+  height: 26px !important;
+  padding: 0 9px !important;
+  font-size: var(--text-action) !important;
+  line-height: var(--text-action--line-height) !important;
+  letter-spacing: var(--text-action--letter-spacing) !important;
+  font-weight: var(--text-action--font-weight) !important;
+}
+
+.info-alert-dialog-modal .button:not(.primary):hover:not(:disabled) {
+  background-color: var(--hover) !important;
+  color: var(--text) !important;
+}
+
+.dark .info-alert-dialog-modal .button:not(.primary),
+:is(.dark *) .info-alert-dialog-modal .button:not(.primary) {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+}
+
+.dark .info-alert-dialog-modal .button:not(.primary):hover:not(:disabled),
+:is(.dark *) .info-alert-dialog-modal .button:not(.primary):hover:not(:disabled) {
+  background-color: var(--hover) !important;
+  color: var(--text) !important;
+}
+
+.info-alert-dialog-modal .market-section-title {
+  font-size: var(--text-action) !important;
+  line-height: var(--text-action--line-height) !important;
+  letter-spacing: var(--text-action--letter-spacing) !important;
+  font-weight: var(--text-action--font-weight) !important;
+  color: #0f1219 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 6px !important;
+}
+
+.dark .info-alert-dialog-modal .market-section-title,
+:is(.dark *) .info-alert-dialog-modal .market-section-title {
+  color: #ffffff !important;
+}
+
+.info-alert-dialog-modal .market-text {
+  font-size: var(--text-body) !important;
+  line-height: var(--text-body--line-height) !important;
+  letter-spacing: var(--text-body--letter-spacing) !important;
+  font-weight: var(--text-body--font-weight) !important;
+  color: #4b5563 !important;
+  margin: 0 !important;
+}
+
+.dark .info-alert-dialog-modal .market-text,
+:is(.dark *) .info-alert-dialog-modal .market-text {
+  color: #a1a1aa !important;
+}
+
+.info-alert-dialog-modal .market-empty {
+  font-size: var(--text-caption) !important;
+  line-height: var(--text-caption--line-height) !important;
+  letter-spacing: var(--text-caption--letter-spacing) !important;
+  font-weight: var(--text-caption--font-weight) !important;
+  color: #6b7280 !important;
+  padding: 4px 0 !important;
+  margin: 0 !important;
+}
+
+.dark .info-alert-dialog-modal .market-empty,
+:is(.dark *) .info-alert-dialog-modal .market-empty {
+  color: #71717a !important;
+}
+
+.info-alert-dialog-modal .market-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-top: 8px !important;
+  margin-top: auto !important;
+}
+
+.info-alert-dialog-modal [data-slot="select-trigger"] {
+  border-radius: 6px;
+  border: 1px solid #e6e8ec;
+  background-color: #ffffff;
+  color: #0f1219;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  outline: none;
+  box-shadow: none;
+}
+
+.info-alert-dialog-modal [data-slot="select-trigger"]:hover:not(:disabled) {
+  border-color: #d1d5db !important;
+}
+
+.info-alert-dialog-modal [data-slot="select-trigger"]:focus-visible,
+.info-alert-dialog-modal [data-slot="select-trigger"][data-state="open"] {
+  border-color: #9ca3af !important;
+  outline: none !important;
+  box-shadow: 0 0 0 1px #9ca3af !important;
+}
+
+.dark .info-alert-dialog-modal [data-slot="select-trigger"],
+:is(.dark *) .info-alert-dialog-modal [data-slot="select-trigger"] {
+  border: 1px solid #27272a !important;
+  background-color: #141416 !important;
+  color: #ffffff !important;
+}
+
+.dark .info-alert-dialog-modal [data-slot="select-trigger"]:hover:not(:disabled),
+:is(.dark *) .info-alert-dialog-modal [data-slot="select-trigger"]:hover:not(:disabled) {
+  border-color: #3f3f46 !important;
+}
+
+.dark .info-alert-dialog-modal [data-slot="select-trigger"]:focus-visible,
+.dark .info-alert-dialog-modal [data-slot="select-trigger"][data-state="open"],
+:is(.dark *) .info-alert-dialog-modal [data-slot="select-trigger"]:focus-visible,
+:is(.dark *) .info-alert-dialog-modal [data-slot="select-trigger"][data-state="open"] {
+  border-color: #71717a !important;
+  outline: none !important;
+  box-shadow: 0 0 0 1px #71717a !important;
+}
+
+/* Global section subheading hierarchy (used in Plugins, Drives, etc.) */
+.subheading,
+.pane-subheading,
+.section-subheading {
+  font-size: var(--text-item-title);
+  line-height: var(--text-item-title--line-height);
+  letter-spacing: var(--text-item-title--letter-spacing);
+  font-weight: var(--text-item-title--font-weight);
+  color: var(--text, #ededed);
+}
+
+/* Animated Segmented Switch / Toggle Tab Pills */
+.toggle-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Automation Card List Typography & Components */
+.automation-list-card {
+  border-radius: 12px;
+}
+
+.automation-list-title {
+  font-size: var(--text-item-title);
+  line-height: var(--text-item-title--line-height);
+  letter-spacing: var(--text-item-title--letter-spacing);
+  font-weight: var(--text-item-title--font-weight);
+  color: var(--foreground, #ededed);
+}
+
+.automation-list-subtitle {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--text-caption--letter-spacing);
+  font-weight: var(--text-caption--font-weight);
+  color: var(--text-secondary);
+}
+
+/* Automation Filter Dropdown Button */
+.automation-filter-button {
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: color 150ms ease;
+}
+
+.automation-filter-button:hover,
+.automation-filter-button[data-state="open"] {
+  color: var(--foreground, #ffffff) !important;
+  background-color: transparent !important;
+}
+
+.automation-filter-button svg {
+  color: inherit;
+  transition: color 150ms ease;
+}

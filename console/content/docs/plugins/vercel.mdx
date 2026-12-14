@@ -1,0 +1,43 @@
+---
+title: "Connect Vercel"
+description: "Bring available Vercel projects and deployments into your conversations."
+group: "Plugins and channels"
+order: 3
+aliases: ["deployment", "hosting", "preview", "project"]
+---
+
+## before you start
+
+You need a Vercel account with access to the projects you want Puffle to inspect. The available projects and actions depend on the account, team access, and tools exposed by the connection.
+
+Connect with Vercel sign-in through its official MCP server. Existing access token connections keep their saved accounts and can still be reconnected.
+
+This guide covers connecting Vercel from Puffle’s Plugins screen.
+
+## connect your account
+
+1. Open **Plugins**, find **Vercel**, and open its details.
+2. Select **Connect** and choose the account scope if offered.
+3. Sign in to Vercel in the tab that opens and authorize Puffle's access.
+4. Return to Plugins and select **Refresh** if the account has not appeared yet.
+5. Confirm the account identity and review **Tool permissions**.
+
+Puffle can discover the teams and projects made available by your Vercel account; tell it which team to use if there is more than one. Available actions depend on the tools Vercel exposes through MCP and the permissions you grant. If access fails, check your Vercel account and team permissions, or use [Connection troubleshooting](/docs/plugins/troubleshooting).
+
+## verify access
+
+Start with a read-only request:
+
+<CopyPrompt>List the Vercel projects available through my connected account. Do not change any project settings.</CopyPrompt>
+
+Check that the expected project appears. Then try a question about a deployment:
+
+<CopyPrompt>Find the latest deployment for my website project and summarize its status. Ask me which project if the name is ambiguous.</CopyPrompt>
+
+## manage access
+
+Use the provider’s account and team settings to manage project access. Use Puffle’s [tool permissions](/docs/plugins/permissions) to control available actions. Follow the connection’s removal control to disconnect it from Puffle; review provider-side revocation separately.
+
+If authorization expires or is revoked, use the connection's reauthorization control. If a saved access token stops working, choose **Connect with Vercel sign-in** from its card, or renew that exact token account in its details. The token account stays separate until you remove it.
+
+For a missing project, verify the connected account and team first. Do not reconnect with broader access until you understand what is missing.

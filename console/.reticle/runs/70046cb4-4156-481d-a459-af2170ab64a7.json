@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "runId": "70046cb4-4156-481d-a459-af2170ab64a7",
+  "createdAt": 1791196865360,
+  "durationMs": 4631,
+  "profile": "dev",
+  "project": {
+    "name": "web-ac00607e",
+    "framework": "other"
+  },
+  "agent": {
+    "id": "reticle-mcp",
+    "kind": "coding-agent"
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "changedFiles": [],
+  "flows": [
+    {
+      "name": "console-home",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 633,
+      "oracle": "console:clean"
+    },
+    {
+      "name": "needs-attention-fixture",
+      "status": "pass",
+      "steps": 5,
+      "durationMs": 429,
+      "oracle": "/api/agents/blocked/runs"
+    },
+    {
+      "name": "open-agents",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 806,
+      "oracle": "/api/agents"
+    },
+    {
+      "name": "open-drives",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 949,
+      "oracle": "console:clean"
+    },
+    {
+      "name": "open-plugins",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 801,
+      "oracle": "/api/channels"
+    },
+    {
+      "name": "open-skills",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 605,
+      "oracle": "/api/skills"
+    },
+    {
+      "name": "send-chat-message",
+      "status": "pass",
+      "steps": 4,
+      "durationMs": 408,
+      "oracle": "/eve/v1/session"
+    }
+  ],
+  "checks": [],
+  "risks": [],
+  "evidence": {
+    "consoleErrors": [],
+    "networkAnomalies": [],
+    "stateAssertions": [],
+    "timeline": []
+  },
+  "verdict": {
+    "status": "pass",
+    "reasons": [],
+    "confidence": "high",
+    "blockingRisks": 0
+  }
+}

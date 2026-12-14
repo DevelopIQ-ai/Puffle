@@ -1,0 +1,31 @@
+---
+title: "Your first agent"
+description: "Create a recurring task after confirming its connections and destination."
+group: "Agents"
+order: 1
+aliases: ["create", "schedule", "timezone"]
+---
+
+## start with an outcome
+
+Choose a small task you already understand. Check that the workspace connections can access its inputs and intended destination.
+
+<CopyPrompt>Create a weekday morning summary of open issues in our connected GitHub repository. Ask me which repository, timezone, and delivery destination to use first.</CopyPrompt>
+
+## confirm the saved definition
+
+Check the saved action, repository or resource, trigger, timezone, and destination. Check whether the task needs AI and which workspace connections it will use.
+
+<Callout title="Personal access is not unattended access">
+A task working in your personal chat does not prove an agent can run it. Agents cannot borrow your personal OAuth grants. Check the workspace account and its permissions.
+</Callout>
+
+## inspect the first result
+
+The agent is enabled when it is saved. After its normal trigger occurs, inspect the run’s status and result. If delivery was included, check the actual destination as well.
+
+## update or delete
+
+Update the saved definition for future occurrences, or delete it to stop future triggers. Neither changes completed runs.
+
+See [Run history](/docs/agents/run-history) for a failed or missing result.

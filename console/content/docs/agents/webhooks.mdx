@@ -1,0 +1,65 @@
+---
+title: "Webhook agents"
+description: "Let another service start a saved agent through its own endpoint."
+group: "Agents"
+order: 3
+aliases: ["webhook", "signature", "endpoint", "unsigned", "signed"]
+---
+
+## create the agent first
+
+Describe the action you want Puffle to perform and choose a webhook trigger. Confirm the workspace connections and any delivery destination before saving it.
+
+Use the webhook URL shown for that agent. Each endpoint has its own request mode. Check that mode before configuring the sender.
+
+## choose the request mode
+
+**Unsigned JSON** accepts a JSON request without a signing secret. Anyone with the endpoint URL can trigger the agent, so treat the URL as a credential. Do not put it in a public document or repository.
+
+**Signed delivery** requires requests signed with the configured secret and scheme. To turn it on, open the agent's settings, choose the sending service, paste its signing secret under the trigger link, and choose Require signatures. The link stays the same. Stripe and Standard Webhooks secrets both start with `whsec_`, so select the sender explicitly for either. Standard Webhooks uses the `webhook-id`, `webhook-timestamp` and `webhook-signature` headers. Automatic mode uses a non-prefixed secret of at least 32 characters with `x-puffle-timestamp`, `x-puffle-delivery-id` and `x-puffle-signature`. Use the signature format expected by that endpoint; a header invented by the sender will not verify.
+
+<Callout title="Never share a live endpoint in a screenshot">
+Use synthetic examples when discussing setup. If an endpoint URL is exposed, delete the agent, create a replacement, and update the sender to the new URL.
+</Callout>
+
+## send the event
+
+Configure the external service to send the required JSON payload to the current endpoint. This is an example payload, not a complete signed request:
+
+```json
+{
+  "event": "meeting.completed",
+  "title": "Weekly product review",
+  "notes": "Review the open launch questions."
+}
+```
+
+Check that the saved action explains how to use the expected data. Missing fields can prevent the action from producing a useful result.
+
+## events from GitHub, Stripe and Linear
+
+Point the service's webhook at the agent's link, then turn on **Require signatures** in the agent's trigger, choose the service, and paste the webhook's signing secret. Puffle then checks each event the way the service signs it, and refuses anything else with `401`.
+
+| service | what Puffle checks | repeat detection |
+| --- | --- | --- |
+| GitHub | `X-Hub-Signature-256` over the raw body | the signed body |
+| Stripe | `Stripe-Signature` (`t=` and `v1=`), within five minutes | the event id (`evt_...`) |
+| Linear | `Linear-Signature` over the raw body, and `webhookTimestamp` within five minutes | the signed body |
+
+The event body reaches the agent as untrusted data, so its instructions decide what to do with a pull request, an invoice or an issue; text inside the event cannot change them.
+
+## retries and duplicate events
+
+For unsigned requests, a sender can include `webhook-id` or `x-puffle-delivery-id` to identify a delivery. Reuse the same delivery ID when retrying the same event. Without an ID, repeated unsigned requests can create separate runs.
+
+Signed requests must use the headers and replay window required by the configured scheme. Check the sender’s signing configuration when a request is rejected.
+
+| response | meaning |
+| --- | --- |
+| `202` | Accepted, or a repeat of a delivery id already accepted. |
+| `400` | The body is not JSON, or the delivery id is not usable. |
+| `401` | The signature is missing, wrong, or older than the replay window. |
+| `409` | The agent is turned off or no longer starts from this webhook. |
+| `413` | The body or payload is larger than the limit. |
+| `503` | Puffle is busy. Retry after the `retry-after` seconds. |
+| `404` | No live endpoint at this address. | Inspect [run history](/docs/agents/run-history) before replaying an event that might already have produced an external action.

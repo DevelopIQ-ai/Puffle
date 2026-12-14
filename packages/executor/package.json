@@ -1,0 +1,30 @@
+{
+  "name": "@puffle/executor",
+  "version": "0.0.0",
+  "license": "FSL-1.1-ALv2",
+  "private": true,
+  "type": "module",
+  "description": "Executor v2 embedded in puffle: one executor per org, bound to that org's tenant database. Bundles the vendored SDK in vendor/executor.",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./migration": {
+      "types": "./migration.d.ts",
+      "default": "./dist/migration.mjs"
+    }
+  },
+  "scripts": {
+    "vendor:install": "cd ../../vendor/executor && bun install --frozen-lockfile && cd - && node vendor-link.mjs",
+    "typecheck": "node vendor-link.mjs && node ../../vendor/executor/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "build": "node build.mjs",
+    "test": "node vendor-link.mjs && node --test test/*.test.mjs",
+    "runner:deploy": "node vendor-link.mjs && node runner/deploy.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "types": "./index.d.ts"
+}

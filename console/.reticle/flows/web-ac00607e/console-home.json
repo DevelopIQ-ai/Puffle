@@ -1,0 +1,33 @@
+{
+  "createdAt": 1791075011839,
+  "intent": "a workspace member starts a new chat and lands on the composer",
+  "name": "console-home",
+  "projectId": "web-ac00607e",
+  "steps": [
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "role",
+        "name": "New chat",
+        "role": "button"
+      },
+      "args": {},
+      "expect": {
+        "element": {
+          "testid": "chat-composer"
+        }
+      },
+      "tool": "reticle_act"
+    }
+  ],
+  "success": {
+    "console": {
+      "absent": true,
+      "level": "error"
+    },
+    "element": {
+      "testid": "chat-composer"
+    }
+  },
+  "version": 1
+}

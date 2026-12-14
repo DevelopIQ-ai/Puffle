@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "runId": "0f75d3ad-75c6-4390-8241-b792109362a2",
+  "createdAt": 1791153283665,
+  "durationMs": 6085,
+  "profile": "prod-preview",
+  "project": {
+    "name": "console",
+    "framework": "other",
+    "previewUrl": "http://localhost:3000"
+  },
+  "agent": {
+    "id": "reticle-cli",
+    "kind": "oem-pipeline"
+  },
+  "trigger": {
+    "kind": "oem"
+  },
+  "changedFiles": [],
+  "flows": [
+    {
+      "name": "console-home",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 672,
+      "oracle": "console:clean"
+    },
+    {
+      "name": "open-agents",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 1189,
+      "oracle": "/api/agents"
+    },
+    {
+      "name": "open-drives",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 973,
+      "oracle": "console:clean"
+    },
+    {
+      "name": "open-plugins",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 1147,
+      "oracle": "/api/channels"
+    },
+    {
+      "name": "open-skills",
+      "status": "pass",
+      "steps": 2,
+      "durationMs": 603,
+      "oracle": "/api/skills"
+    },
+    {
+      "name": "send-chat-message",
+      "status": "pass",
+      "steps": 4,
+      "durationMs": 1501,
+      "oracle": "/eve/v1/session"
+    }
+  ],
+  "checks": [],
+  "risks": [],
+  "evidence": {
+    "consoleErrors": [],
+    "networkAnomalies": [],
+    "stateAssertions": [],
+    "timeline": []
+  },
+  "verdict": {
+    "status": "pass",
+    "reasons": [],
+    "confidence": "high",
+    "blockingRisks": 0
+  }
+}

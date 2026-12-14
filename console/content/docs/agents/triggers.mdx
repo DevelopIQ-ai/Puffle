@@ -1,0 +1,44 @@
+---
+title: "Triggers and schedules"
+description: "Choose when an agent should run and check the timezone that controls it."
+group: "Agents"
+order: 2
+aliases: ["cron", "timezone", "event", "schedule", "manual", "mention"]
+---
+
+## choose the starting point
+
+An agent has a saved action and a trigger. Choose the trigger that matches the work you want to hand off.
+
+| trigger | when to use it |
+| --- | --- |
+| Manual | Work you start yourself with an @mention in chat or Run now. |
+| Schedule | Work that should happen at a particular time or repeat on a regular cadence. |
+| Puffle event | Work started by a supported event inside Puffle. |
+| Webhook | Work started by a request from an external service. |
+
+## run an agent on demand
+
+Choose **Manual** when the agent should run only when you ask. It needs no schedule or webhook.
+
+<CopyPrompt>Create a manual agent called Tweet Curator. When I @mention it with raw ideas, turn those ideas into one tweet draft in my writing style. Return the draft in chat. Do not publish it.</CopyPrompt>
+
+In any chat, type `@`, select the saved agent, and add your input. Selecting the agent does not start a run. Press **Send** to run it and receive its answer in that chat. You can also use **Run now** on the agent to run its saved task without new input.
+
+## set a schedule
+
+Tell Puffle the cadence and timezone when saving the agent. A weekday morning in one timezone can be a different day for another teammate.
+
+<CopyPrompt>Create a weekly project update for Monday at 9 AM in Asia/Kolkata. Ask me which project and delivery destination to use first.</CopyPrompt>
+
+An agent runs one occurrence at a time. If a scheduled time arrives while an earlier scheduled run of the same agent is still waiting to start, that time is skipped rather than queued, because the waiting run will already read the newest state when it starts. Skipped times appear in the agent's **Missed schedules** notice and are not repeated. Choose a cadence longer than one run usually takes.
+
+## use an event or webhook
+
+A Puffle event must match an event the product supports. Use a [webhook](/docs/agents/webhooks) when another service needs to start the work.
+
+The trigger supplies context for a run. Review the saved action separately so incoming data does not become an open-ended instruction to do unrelated work.
+
+## check the result
+
+Inspect [run history](/docs/agents/run-history) after a normal trigger occurs. If it does not run, check the trigger configuration, timezone, or sender before changing the instructions.

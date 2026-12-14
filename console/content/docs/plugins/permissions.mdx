@@ -1,0 +1,37 @@
+---
+title: "Accounts and permissions"
+description: "Choose who can use a connection and which actions Puffle may take."
+group: "Plugins and channels"
+order: 2
+aliases: ["allow", "block", "approval", "ask me first", "shared", "personal"]
+---
+
+## personal or workspace
+
+A personal connection belongs to the signed-in member. A workspace connection is shared and managed at the workspace level. Check the account and permission scope before changing a rule.
+
+Personal permissions do not change the shared account’s rules. A provider may also restrict access to particular repositories, projects, files, or teams.
+
+## set tool permissions
+
+Open the connected service in **Plugins**, then open **Permissions**. Choose **Just me** or **Everyone** where available. Changes are saved immediately and the controls show the permissions read back from the service.
+
+| choice | what it means |
+| --- | --- |
+| Requires confirmation | Puffle asks for approval before the call in workspaces that support interactive approvals. Unattended runs stop when approval is required. |
+| Never | The tool is blocked under that rule. |
+| Always run | The rule permits the tool without asking each time. Workspace rules can still restrict personal accounts. |
+
+You can change your own personal accounts to **Always run** or **Never** when the workspace supports isolated account permissions. Older workspaces require an administrator to upgrade account permissions before personal accounts can use **Always run**. Only workspace admins can change permissions for shared accounts. Workspaces with interactive approvals also offer **Requires confirmation** as a selectable permission. In older workspaces it only displays an existing rule; the call stops without an approval prompt.
+
+## when a call stops
+
+Check the tool, account, and permission scope in **Plugins**. For an interactive approval, review the action and account on the approval card before allowing or declining it. You can also change its saved permission in Plugins and ask Puffle to try again. A personal rule cannot override a workspace restriction. A read-only tool and a tool that changes data can have different rules.
+
+These controls apply to connected tools. Provider sign-in and requests for missing information remain separate from tool permissions.
+
+## using a connection in an agent
+
+Agents cannot borrow a member’s personal OAuth grants. Use a suitable workspace connection and review its permissions when preparing unattended work.
+
+See [Your first agent](/docs/agents/first-agent) for saving an agent and checking its first result.

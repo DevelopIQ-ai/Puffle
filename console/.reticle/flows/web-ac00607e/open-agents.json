@@ -1,0 +1,38 @@
+{
+  "createdAt": 1791075061503,
+  "intent": "a workspace member opens the agents page and sees their automations",
+  "name": "open-agents",
+  "projectId": "web-ac00607e",
+  "steps": [
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "role",
+        "name": "Agents",
+        "role": "button"
+      },
+      "args": {},
+      "expect": {
+        "element": {
+          "testid": "agents-page"
+        }
+      },
+      "tool": "reticle_act"
+    }
+  ],
+  "success": {
+    "console": {
+      "absent": true,
+      "level": "error"
+    },
+    "element": {
+      "testid": "agents-page"
+    },
+    "net": {
+      "method": "GET",
+      "status": 200,
+      "urlContains": "/api/agents"
+    }
+  },
+  "version": 1
+}

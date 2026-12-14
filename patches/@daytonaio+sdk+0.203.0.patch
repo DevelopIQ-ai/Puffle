@@ -1,0 +1,78 @@
+diff --git a/node_modules/@daytonaio/sdk/cjs/FileSystem.js b/node_modules/@daytonaio/sdk/cjs/FileSystem.js
+index 15c0d84..49805a0 100644
+--- a/node_modules/@daytonaio/sdk/cjs/FileSystem.js
++++ b/node_modules/@daytonaio/sdk/cjs/FileSystem.js
+@@ -548,12 +548,15 @@ let FileSystem = (() => {
+             }
+             if (isNonStreamingRuntime) {
+                 const url = `${this.clientConfig.basePath}/files/bulk-upload`;
+-                await fetch(url, {
++                const response = await fetch(url, {
+                     method: 'POST',
+                     headers: this.clientConfig.baseOptions.headers,
+                     body: form,
+                     signal: timeout ? AbortSignal.timeout(timeout * 1000) : undefined,
+                 });
++                if (!response.ok) {
++                    throw new DaytonaError_1.DaytonaError(`File upload failed with HTTP ${response.status}`);
++                }
+             }
+             else {
+                 await this.apiClient.uploadFiles({
+diff --git a/node_modules/@daytonaio/sdk/cjs/utils/Stream.js b/node_modules/@daytonaio/sdk/cjs/utils/Stream.js
+index cf0bc9d..6b3ed07 100644
+--- a/node_modules/@daytonaio/sdk/cjs/utils/Stream.js
++++ b/node_modules/@daytonaio/sdk/cjs/utils/Stream.js
+@@ -246,10 +246,9 @@ function stdDemuxStream(ws, onStdout, onStderr) {
+                 if (safeLen <= 0) {
+                     break;
+                 }
+-                // Find earliest next marker within the safe region
+-                const safeRegion = bufArray.subarray(0, safeLen);
+-                const stdoutIndex = findSubarray(safeRegion, Process_1.STDOUT_PREFIX_BYTES);
+-                const stderrIndex = findSubarray(safeRegion, Process_1.STDERR_PREFIX_BYTES);
++                // Complete markers take priority over preserving a possible partial suffix.
++                const stdoutIndex = findSubarray(bufArray, Process_1.STDOUT_PREFIX_BYTES);
++                const stderrIndex = findSubarray(bufArray, Process_1.STDERR_PREFIX_BYTES);
+                 let nextIdx = -1;
+                 let nextKind = null;
+                 let nextLen = 0;
+diff --git a/node_modules/@daytonaio/sdk/esm/FileSystem.js b/node_modules/@daytonaio/sdk/esm/FileSystem.js
+index 7fd7850..bed02ce 100644
+--- a/node_modules/@daytonaio/sdk/esm/FileSystem.js
++++ b/node_modules/@daytonaio/sdk/esm/FileSystem.js
+@@ -545,12 +545,15 @@ let FileSystem = (() => {
+             }
+             if (isNonStreamingRuntime) {
+                 const url = `${this.clientConfig.basePath}/files/bulk-upload`;
+-                await fetch(url, {
++                const response = await fetch(url, {
+                     method: 'POST',
+                     headers: this.clientConfig.baseOptions.headers,
+                     body: form,
+                     signal: timeout ? AbortSignal.timeout(timeout * 1000) : undefined,
+                 });
++                if (!response.ok) {
++                    throw new DaytonaError(`File upload failed with HTTP ${response.status}`);
++                }
+             }
+             else {
+                 await this.apiClient.uploadFiles({
+diff --git a/node_modules/@daytonaio/sdk/esm/utils/Stream.js b/node_modules/@daytonaio/sdk/esm/utils/Stream.js
+index 1ee307d..d37596d 100644
+--- a/node_modules/@daytonaio/sdk/esm/utils/Stream.js
++++ b/node_modules/@daytonaio/sdk/esm/utils/Stream.js
+@@ -242,10 +242,9 @@ export function stdDemuxStream(ws, onStdout, onStderr) {
+                 if (safeLen <= 0) {
+                     break;
+                 }
+-                // Find earliest next marker within the safe region
+-                const safeRegion = bufArray.subarray(0, safeLen);
+-                const stdoutIndex = findSubarray(safeRegion, STDOUT_PREFIX_BYTES);
+-                const stderrIndex = findSubarray(safeRegion, STDERR_PREFIX_BYTES);
++                // Complete markers take priority over preserving a possible partial suffix.
++                const stdoutIndex = findSubarray(bufArray, STDOUT_PREFIX_BYTES);
++                const stderrIndex = findSubarray(bufArray, STDERR_PREFIX_BYTES);
+                 let nextIdx = -1;
+                 let nextKind = null;
+                 let nextLen = 0;

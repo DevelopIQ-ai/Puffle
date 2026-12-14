@@ -1,0 +1,38 @@
+{
+  "createdAt": 1791075077114,
+  "intent": "a workspace member opens the skills page and sees their skills",
+  "name": "open-skills",
+  "projectId": "web-ac00607e",
+  "steps": [
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "role",
+        "name": "Skills",
+        "role": "button"
+      },
+      "args": {},
+      "expect": {
+        "element": {
+          "testid": "skills-page"
+        }
+      },
+      "tool": "reticle_act"
+    }
+  ],
+  "success": {
+    "console": {
+      "absent": true,
+      "level": "error"
+    },
+    "element": {
+      "testid": "skills-page"
+    },
+    "net": {
+      "method": "GET",
+      "status": 200,
+      "urlContains": "/api/skills"
+    }
+  },
+  "version": 1
+}

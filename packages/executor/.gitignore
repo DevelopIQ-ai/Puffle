@@ -1,0 +1,8 @@
+# vendor-link.mjs points this at the vendored install; a symlink, so the root node_modules/ rule misses it
+node_modules
+# staged module dirs and swap symlinks from vendor-link.mjs
+node_modules.build-*
+node_modules.swap-*
+node_modules.staging-*
+# dist/ is committed; source-fingerprint.mjs fails when it is stale.
+!/dist/

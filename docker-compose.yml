@@ -1,0 +1,72 @@
+# One workspace, local accounts and persistent files. No host Docker socket is
+# needed. Copy .env.example to .env before first boot. `docker compose up`
+# pulls the published image; `docker compose up --build` builds this checkout.
+# The default `latest` tag may be pulled again on `up`; pin PUFFLE_VERSION
+# to upgrade only when you choose.
+services:
+  eve:
+    image: ghcr.io/developiq-ai/puffle:${PUFFLE_VERSION:-latest}
+    pull_policy: missing
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+      args:
+        PUFFLE_AUTH_PROVIDER: selfhost
+        NEXT_PUBLIC_PUFFLE_AUTH_PROVIDER: selfhost
+        PUFFLE_SINGLE_TENANT: "1"
+        PUFFLE_DEV_SANDBOX: justbash
+        NEXT_PUBLIC_PUFFLE_SUPPORT_EMAIL: ${NEXT_PUBLIC_PUFFLE_SUPPORT_EMAIL:-}
+    init: true
+    ports:
+      - "${PUFFLE_BIND_ADDRESS:-127.0.0.1}:${PUFFLE_PORT:-2000}:2000"
+    environment:
+      WORKFLOW_POSTGRES_URL: postgres://eve:eve@postgres:5432/eve_workflow
+      MEMORY_POSTGRES_URL: postgres://eve:eve@postgres:5432/eve_app
+      CONTROL_PLANE_POSTGRES_URL: postgres://eve:eve@postgres:5432/puffle_control
+      TENANT_POSTGRES_ADMIN_URL: postgres://eve:eve@postgres:5432/postgres
+      MEMORY_POSTGRES_ALLOW_UNVERIFIED_TLS: "1"
+      PUFFLE_AUTH_PROVIDER: selfhost
+      NEXT_PUBLIC_PUFFLE_AUTH_PROVIDER: selfhost
+      PUFFLE_SINGLE_TENANT: "1"
+      PUFFLE_PUBLIC_URL: ${PUFFLE_PUBLIC_URL:-http://localhost:${PUFFLE_PORT:-2000}}
+      PUFFLE_SUPPORT_EMAIL: ${NEXT_PUBLIC_PUFFLE_SUPPORT_EMAIL:-}
+      PUFFLE_SETUP_TOKEN: ${PUFFLE_SETUP_TOKEN:?Set a random first-owner setup token in .env}
+      PUFFLE_CONFIG_KEY: ${PUFFLE_CONFIG_KEY:-}
+      PUFFLE_AUTH_SECRET: ${PUFFLE_AUTH_SECRET:?Set a separate 32-byte base64 authentication secret in .env}
+      PUFFLE_BLOB_DIR: /var/lib/puffle/blobs
+      PUFFLE_DEV_SANDBOX: justbash
+      PUFFLE_AUTH_SMTP_URL: ${PUFFLE_AUTH_SMTP_URL:-}
+      PUFFLE_AUTH_EMAIL_FROM: ${PUFFLE_AUTH_EMAIL_FROM:-}
+      PUFFLE_EXECUTOR_RUNNER_URL: ${PUFFLE_EXECUTOR_RUNNER_URL:-}
+      PUFFLE_EXECUTOR_RUNNER_TOKEN: ${PUFFLE_EXECUTOR_RUNNER_TOKEN:-}
+      PUFFLE_EXECUTOR_RUNNER_STARTUP_TIMEOUT_SECONDS: ${PUFFLE_EXECUTOR_RUNNER_STARTUP_TIMEOUT_SECONDS:-600}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      SLACK_CLIENT_ID: ${SLACK_CLIENT_ID:-}
+      SLACK_CLIENT_SECRET: ${SLACK_CLIENT_SECRET:-}
+      SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET:-}
+    volumes:
+      - puffle-files:/var/lib/puffle
+      # Each chat computer's files, so an existing chat keeps its computer across a restart.
+      - puffle-computers:/app/.eve/sandbox-cache
+    depends_on:
+      postgres:
+        condition: service_healthy
+    stop_grace_period: 15s
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: eve
+      POSTGRES_PASSWORD: eve
+      POSTGRES_DB: eve_workflow
+    volumes:
+      - puffle-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eve -d eve_workflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  puffle-postgres:
+  puffle-files:
+  puffle-computers:

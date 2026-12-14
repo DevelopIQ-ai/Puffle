@@ -1,0 +1,60 @@
+{
+  "createdAt": 1791075291510,
+  "intent": "a workspace member types a message and sends it, creating a chat turn",
+  "name": "send-chat-message",
+  "projectId": "web-ac00607e",
+  "steps": [
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "role",
+        "name": "New chat",
+        "role": "button"
+      },
+      "args": {},
+      "expect": {
+        "element": {
+          "testid": "chat-composer"
+        }
+      },
+      "tool": "reticle_act"
+    },
+    {
+      "action": "fill",
+      "anchor": {
+        "kind": "testid",
+        "source": {
+          "column": 4,
+          "file": "src/components/ui/textarea.tsx",
+          "line": 7
+        },
+        "value": "chat-composer"
+      },
+      "args": {
+        "value": "hi reticle"
+      },
+      "tool": "reticle_act"
+    },
+    {
+      "action": "click",
+      "anchor": {
+        "kind": "testid",
+        "source": {
+          "column": 10,
+          "file": "src/components/console/composer.tsx",
+          "line": 907
+        },
+        "value": "chat-submit"
+      },
+      "args": {},
+      "tool": "reticle_act"
+    }
+  ],
+  "success": {
+    "net": {
+      "method": "POST",
+      "urlContains": "/eve/v1/session"
+    }
+  },
+  "version": 1
+}

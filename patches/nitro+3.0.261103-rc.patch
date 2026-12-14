@@ -1,0 +1,12 @@
+diff --git a/node_modules/nitro/dist/_build/common.mjs b/node_modules/nitro/dist/_build/common.mjs
+--- a/node_modules/nitro/dist/_build/common.mjs
++++ b/node_modules/nitro/dist/_build/common.mjs
+@@ -16715,7 +16715,7 @@
+ 					...resolved,
+ 					resolvedBy: PLUGIN_NAME,
+ 					external: true,
+-					id: isAbsolute$2(resolvedPath) ? pathToFileURL(resolvedPath).href : resolvedPath
++					id: isAbsolute$2(resolvedPath) && rOpts.kind !== "require-call" && !cjsResolved ? pathToFileURL(resolvedPath).href : resolvedPath
+ 				};
+ 			}
+ 		},

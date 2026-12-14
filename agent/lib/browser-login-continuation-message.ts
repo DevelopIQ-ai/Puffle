@@ -1,0 +1,2 @@
+/** Browser-safe wire contract shared by the console sender and authenticated runtime. */
+export const BROWSER_LOGIN_CONTINUE_MESSAGE = "Private website credential entry has finished. Use the browser to determine whether sign-in succeeded and inspect the website account, including Profile or Settings when needed. Confirm the intended account before continuing the paused task. Credential submission does not prove sign-in or approve additional website actions.";

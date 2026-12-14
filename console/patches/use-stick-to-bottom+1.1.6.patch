@@ -1,0 +1,23 @@
+diff --git a/node_modules/use-stick-to-bottom/dist/useStickToBottom.js b/node_modules/use-stick-to-bottom/dist/useStickToBottom.js
+index 7d659ed..762a915 100644
+--- a/node_modules/use-stick-to-bottom/dist/useStickToBottom.js
++++ b/node_modules/use-stick-to-bottom/dist/useStickToBottom.js
+@@ -232,6 +232,9 @@ export const useStickToBottom = (options = {}) => {
+         }
+         const { scrollTop, ignoreScrollToTop } = state;
+         let { lastScrollTop = scrollTop } = state;
++        // Capture the boundary before a queued content update can change it.
++        // A viewport resize may clamp scrollTop upward while still at the bottom.
++        const atScrollBoundary = scrollTop >= state.targetScrollTop;
+         state.lastScrollTop = scrollTop;
+         state.ignoreScrollToTop = undefined;
+         if (ignoreScrollToTop && ignoreScrollToTop > scrollTop) {
+@@ -263,7 +266,7 @@ export const useStickToBottom = (options = {}) => {
+                 return;
+             }
+             const isScrollingDown = scrollTop > lastScrollTop;
+-            const isScrollingUp = scrollTop < lastScrollTop;
++            const isScrollingUp = scrollTop < lastScrollTop && !atScrollBoundary;
+             if (state.animation?.ignoreEscapes) {
+                 state.scrollTop = lastScrollTop;
+                 return;
