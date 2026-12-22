@@ -51,7 +51,7 @@ jobs:
           images: ${{ env.IMAGE }}
           labels: |
             org.opencontainers.image.title=puffle
-            org.opencontainers.image.licenses=FSL-1.1-ALv2
+            org.opencontainers.image.licenses=Apache-2.0
       # Keep in step with the eve build args in docker-compose.yml.
       - uses: docker/build-push-action@v6
         id: build
