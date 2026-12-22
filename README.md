@@ -10,7 +10,7 @@
 
 Puffle is a multiplayer autonomous agent for your company. Your team works with Puffle in a shared workspace in the browser. It remembers what it learns, and it works on a computer of its own.
 
-This repository is the self-host edition of Puffle: one workspace, local accounts and persistent files, run with Docker Compose. It is released under the Functional Source License, version 1.1, with an Apache 2.0 future license (FSL-1.1-ALv2, see `LICENSE`). You may use, modify, self-host and redistribute it for any purpose except offering a competing commercial product or service; two years after each version is published, that version is also available under Apache 2.0. Vendored code under `vendor/` keeps its upstream license.
+This repository is the self-host edition of Puffle: one workspace, local accounts and persistent files, run with Docker Compose. It is released under the Apache License, Version 2.0 (see `LICENSE`). Vendored code under `vendor/` keeps its upstream license.
 
 The license covers the code only. "Puffle" and the mascot are Puffle's trademarks and are not licensed for use in another deployment's name or branding.
 
