@@ -1,7 +1,7 @@
 {
   "name": "@puffle/executor",
   "version": "0.0.0",
-  "license": "FSL-1.1-ALv2",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "description": "Executor v2 embedded in puffle: one executor per org, bound to that org's tenant database. Bundles the vendored SDK in vendor/executor.",
