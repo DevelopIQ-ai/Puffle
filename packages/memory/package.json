@@ -1,7 +1,7 @@
 {
   "name": "@puffle/memory",
   "version": "1.0.0",
-  "license": "FSL-1.1-ALv2",
+  "license": "Apache-2.0",
   "private": true,
   "description": "Markdown memory in postgres: scoped packages of typed notes with an index and revision history, transcripts, and a derived full-text index. Documents are the memory; the index is disposable.",
   "main": "dist/src/index.js",
